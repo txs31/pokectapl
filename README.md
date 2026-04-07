@@ -15,6 +15,12 @@
 
 ---
 
+<p align="center">
+  <img src="screenshots/main-ui.png" alt="PacketPal main interface showing live packet capture with color-coded protocols" width="800">
+</p>
+
+---
+
 ## The Problem
 
 Wireshark is powerful, but it shows you this:
@@ -50,6 +56,12 @@ Domain Name System (query) - Standard query 0x1a2b A github.com
 | **Technical details** | Expandable raw data for when you need the actual numbers |
 | **Hex viewer** | Collapsible hex dump for each packet |
 | **Dark UI** | Clean, professional dark theme |
+
+<p align="center">
+  <img src="screenshots/header.png" alt="PacketPal header with interface selector, protocol filters, and controls" width="800">
+  <br>
+  <em>Interface selector, protocol filter buttons, and capture controls</em>
+</p>
 
 ---
 

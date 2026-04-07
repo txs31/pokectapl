@@ -13,6 +13,10 @@ const App = (() => {
     socket.on("connect", () => {
       console.log("Connected to PacketPal server");
       loadInterfaces();
+      // Auto-load sample if ?load=sample in URL
+      if (new URLSearchParams(window.location.search).get("load") === "sample") {
+        setTimeout(loadSample, 500);
+      }
     });
 
     socket.on("packet", (pkt) => {
