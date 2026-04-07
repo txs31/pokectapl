@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PacketPal</title>
+  <link rel="stylesheet" href="/static/css/styles.css">
+</head>
+<body>
+  <!-- Header -->
+  <header id="header">
+    <div class="header-left">
+      <h1 class="logo"><span class="logo-icon">&#9671;</span> PacketPal</h1>
+      <span class="tagline">Wireshark for Humans</span>
+    </div>
+    <div class="header-center">
+      <div class="capture-controls">
+        <select id="interface-select" title="Network interface">
+          <option value="">Select interface...</option>
+        </select>
+        <button id="btn-start" class="btn btn-start" title="Start capture">
+          <span class="btn-icon">&#9654;</span> Start
+        </button>
+        <button id="btn-stop" class="btn btn-stop hidden" title="Stop capture">
+          <span class="btn-icon">&#9724;</span> Stop
+        </button>
+        <span id="capture-status" class="status-badge status-idle">Idle</span>
+      </div>
+    </div>
+    <div class="header-right">
+      <button id="btn-upload" class="btn btn-secondary">Upload .pcap</button>
+      <button id="btn-sample" class="btn btn-secondary">Load Sample</button>
+      <button id="btn-clear" class="btn btn-ghost">Clear</button>
+      <input type="file" id="file-input" accept=".pcap,.pcapng" class="hidden">
+    </div>
+  </header>
+
+  <!-- Filter bar -->
+  <div id="filter-bar">
+    <div class="filter-search">
+      <span class="search-icon">&#128269;</span>
+      <input type="text" id="filter-input" placeholder="Search packets..." autocomplete="off">
+    </div>
+    <div class="protocol-filters" id="protocol-filters">
+      <button class="proto-btn active" data-proto="all">All</button>
+      <button class="proto-btn" data-proto="DNS" style="--proto-color: #64b5f6">DNS</button>
+      <button class="proto-btn" data-proto="HTTP" style="--proto-color: #81c784">HTTP</button>
+      <button class="proto-btn" data-proto="TCP" style="--proto-color: #ffab40">TCP</button>
+      <button class="proto-btn" data-proto="TLS" style="--proto-color: #4dd0e1">TLS</button>
+      <button class="proto-btn" data-proto="UDP" style="--proto-color: #a5d6a7">UDP</button>
+      <button class="proto-btn" data-proto="ICMP" style="--proto-color: #ce93d8">ICMP</button>
+      <button class="proto-btn" data-proto="ARP" style="--proto-color: #ffb74d">ARP</button>
+      <button class="proto-btn" data-proto="DHCP" style="--proto-color: #f06292">DHCP</button>
+    </div>
+    <div class="packet-count" id="packet-count">0 packets</div>
+  </div>
+
+  <!-- Main content -->
+  <div id="main">
+    <!-- Packet table -->
+    <div id="packet-table-wrapper">
+      <table id="packet-table">
+        <thead>
+          <tr>
+            <th class="col-index">#</th>
+            <th class="col-time">Time</th>
+            <th class="col-flow">Source &rarr; Destination</th>
+            <th class="col-proto">Protocol</th>
+            <th class="col-len">Size</th>
+            <th class="col-summary">What happened</th>
+          </tr>
+        </thead>
+        <tbody id="packet-tbody">
+        </tbody>
+      </table>
+      <div id="empty-state">
+        <div class="empty-icon">&#9671;</div>
+        <h2>No packets yet</h2>
+        <p>Start a live capture, upload a .pcap file, or load the sample data.</p>
+        <div class="empty-actions">
+          <button class="btn btn-primary" onclick="document.getElementById('btn-sample').click()">
+            Load Sample Data
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Detail panel -->
+    <div id="detail-panel" class="hidden">
+      <div class="detail-header">
+        <h3 id="detail-title">Packet Details</h3>
+        <button id="btn-close-detail" class="btn-close">&times;</button>
+      </div>
+      <div id="detail-content">
+        <div class="detail-section">
+          <div class="detail-label">
+            <span class="detail-icon">&#128270;</span> What happened
+          </div>
+          <div id="detail-summary" class="detail-text"></div>
+        </div>
+        <div class="detail-section">
+          <div class="detail-label">
+            <span class="detail-icon">&#128214;</span> In plain English
+          </div>
+          <div id="detail-explanation" class="detail-text detail-expanded"></div>
+        </div>
+        <div class="detail-section">
+          <div class="detail-label">
+            <span class="detail-icon">&#128295;</span> Technical details
+          </div>
+          <div id="detail-technical" class="detail-text detail-tech"></div>
+        </div>
+        <div class="detail-section">
+          <div class="detail-label detail-collapsible" id="detail-hex-toggle">
+            <span class="detail-icon">&#128225;</span> Raw hex data
+            <span class="collapse-arrow">&#9654;</span>
+          </div>
+          <pre id="detail-hex" class="detail-hex hidden"></pre>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Permission banner -->
+  <div id="permission-banner" class="hidden">
+    <span>&#9888; Live capture requires root privileges. Run with: <code>sudo python3 app.py</code></span>
+    <button onclick="this.parentElement.classList.add('hidden')">&times;</button>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/socket.io/4.7.5/socket.io.min.js"></script>
+  <script src="/static/js/packets.js"></script>
+  <script src="/static/js/detail.js"></script>
+  <script src="/static/js/app.js"></script>
+</body>
+</html>
