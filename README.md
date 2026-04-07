@@ -65,16 +65,20 @@ pip3 install -r requirements.txt
 
 ```bash
 # For pcap file analysis only (no root needed):
-python3 app.py
+python3 app.py 8888
 
 # For live network capture (requires root):
-sudo python3 app.py
+sudo python3 app.py 8888
 ```
+
+You can use any port — just pass it as an argument. Default is `5000` but that's often taken by AirPlay on macOS.
+
+> **Avoid ports** 5060, 5061, 6000–6063 — Chrome blocks these as unsafe.
 
 ### 3. Open in browser
 
 ```
-http://localhost:5000
+http://127.0.0.1:8888
 ```
 
 ### 4. Try it out
