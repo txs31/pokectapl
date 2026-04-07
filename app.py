@@ -36,7 +36,8 @@ def index():
 def list_interfaces():
     """Return available network interfaces."""
     ifaces = LiveCapture.list_interfaces()
-    return jsonify({"interfaces": ifaces})
+    wifi = LiveCapture.get_wifi_interface()
+    return jsonify({"interfaces": ifaces, "wifi": wifi})
 
 
 @app.route("/api/upload", methods=["POST"])

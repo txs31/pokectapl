@@ -22,16 +22,41 @@ class LiveCapture:
         self._lock = threading.Lock()
 
     @staticmethod
-    def list_interfaces():
-        """Return a list of available network interfaces."""
+    def get_wifi_interface():
+        """Detect the Wi-Fi interface on macOS."""
+        import subprocess
         try:
-            ifaces = get_if_list()
-            # Filter out loopback duplicates, keep useful ones
-            return sorted(set(ifaces))
+            result = subprocess.run(
+                ["networksetup", "-listallhardwareports"],
+                capture_output=True, text=True, timeout=5
+            )
+            lines = result.stdout.split("\n")
+            for i, line in enumerate(lines):
+                if "Wi-Fi" in line and i + 1 < len(lines):
+                    device_line = lines[i + 1]
+                    if device_line.startswith("Device:"):
+                        return device_line.split(":")[1].strip()
         except Exception:
-            return ["en0", "lo0"]
+            pass
+        return None
 
-    def start(self, interface="en0", bpf_filter=None):
+    @staticmethod
+    def list_interfaces():
+        """Return a list of available network interfaces, Wi-Fi first."""
+        try:
+            ifaces = sorted(set(get_if_list()))
+            # Put Wi-Fi interface first
+            wifi = LiveCapture.get_wifi_interface()
+            if wifi and wifi in ifaces:
+                ifaces.remove(wifi)
+                ifaces.insert(0, wifi)
+            # Filter out noise — keep useful ones
+            useful = [i for i in ifaces if not i.startswith(("gif", "stf", "anpi", "utun", "llw", "awdl", "bridge", "ap"))]
+            return useful if useful else ifaces
+        except Exception:
+            return ["en1", "en0", "lo0"]
+
+    def start(self, interface=None, bpf_filter=None):
         """Start live capture on the given interface."""
         if self.running:
             return

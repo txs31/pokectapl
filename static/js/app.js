@@ -71,12 +71,13 @@ const App = (() => {
       const data = await resp.json();
       const select = document.getElementById("interface-select");
       select.innerHTML = '<option value="">Select interface...</option>';
+      const wifi = data.wifi;
       for (const iface of data.interfaces) {
         const opt = document.createElement("option");
         opt.value = iface;
-        opt.textContent = iface;
-        // Auto-select en0 or eth0
-        if (iface === "en0" || iface === "eth0") opt.selected = true;
+        opt.textContent = iface === wifi ? `${iface} (Wi-Fi)` : iface;
+        // Auto-select the Wi-Fi interface
+        if (iface === wifi) opt.selected = true;
         select.appendChild(opt);
       }
     } catch (e) {
